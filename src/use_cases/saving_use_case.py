@@ -1,17 +1,23 @@
 from src.entities.user import User
-from src.presenters.user_presenter_interface import UserPresenterInterface
 from src.repositories.user_repository_interface import UserRepositoryInterface
+from src.presenters.user_presenter_interface import UserPresenterInterface
 
 
 class SavingUseCase:
-    def __init__(self, user_repository: UserRepositoryInterface,presenter: UserPresenterInterface):
-        self.user_repository: UserRepositoryInterface = user_repository
+    def __init__(
+        self,
+        user_repository: UserRepositoryInterface,
+        presenter: UserPresenterInterface
+    ):
+        self.user_repository = user_repository
         self.presenter = presenter
 
-
     def execute(self, user: User) -> None:
-        if not user.first_name or not user.last_name:
-            raise ValueError("Invalid user")
+        self._validate_user(user)
 
         self.user_repository.save(user)
         self.presenter.present(user)
+
+    def _validate_user(self, user: User) -> None:
+        if not user.first_name or not user.last_name:
+            raise ValueError("User must have first and last name")
