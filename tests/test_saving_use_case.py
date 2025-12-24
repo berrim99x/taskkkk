@@ -7,6 +7,9 @@ from src.repositories.user_repository_interface import UserRepositoryInterface
 from src.presenters.user_presenter_interface import UserPresenterInterface
 
 
+# --------------------------------------------------
+# Shared test data
+# --------------------------------------------------
 
 @pytest.mark.parametrize(
     "user",
@@ -19,7 +22,8 @@ from src.presenters.user_presenter_interface import UserPresenterInterface
         User("Ahmed", "Samir"),
     ]
 )
-def test_saving_user_save_the_user_in_the_repository(user):
+
+def test_execute_saves_user_in_repository(user):
     # Arrange
     spy_user_repository = Mock(spec=UserRepositoryInterface)
     spy_user_presenter = Mock(spec=UserPresenterInterface)
@@ -35,12 +39,20 @@ def test_saving_user_save_the_user_in_the_repository(user):
     # Assert
     spy_user_repository.save.assert_called_once_with(user)
 
+@pytest.mark.parametrize(
+    "user",
+    [
+        User("Islam", "Hala"),
+        User("Julian", "Julian"),
+        User("Abdelhakim", "Berrim"),
+        User("Samir", "Barer"),
+        User("Samir", "Samir"),
+        User("Ahmed", "Samir"),
+    ]
+)
 
-
-def test_saving_user_calls_presenter():
+def test_execute_calls_presenter(user):
     # Arrange
-    user = User("Islam", "Hala")
-
     spy_user_repository = Mock(spec=UserRepositoryInterface)
     spy_user_presenter = Mock(spec=UserPresenterInterface)
 
