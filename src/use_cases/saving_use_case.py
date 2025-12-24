@@ -8,8 +8,10 @@ class SavingUseCase:
         self.user_repository: UserRepositoryInterface = user_repository
         self.presenter = presenter
 
+
     def execute(self, user: User) -> None:
+        if not user.first_name or not user.last_name:
+            raise ValueError("Invalid user")
+
         self.user_repository.save(user)
         self.presenter.present(user)
-
-
