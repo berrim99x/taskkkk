@@ -1,6 +1,5 @@
-from dataclasses import dataclass
+from pydantic import BaseModel
 
-@dataclass
-class UserDTO:
+class UserDTO(BaseModel):
     first_name: str
     last_name: str
