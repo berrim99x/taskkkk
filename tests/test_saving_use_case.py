@@ -65,7 +65,7 @@ def test_execute_calls_presenter(user):
     saving_use_case.execute(user)
 
     # Assert
-    spy_user_presenter.present.assert_called_once_with(user)
+    spy_user_presenter.present_success.assert_called_once()
 
 def test_execute_raises_error_when_user_is_invalid():
     # Arrange

@@ -1,9 +1,12 @@
-from abc import ABCMeta, abstractmethod
-from src.entities.user import User
+from abc import ABC, abstractmethod
+from src.view_models.user_view_model import UserViewModel
 
-
-class UserPresenterInterface(metaclass=ABCMeta):
+class UserPresenterInterface(ABC):
 
     @abstractmethod
-    def present(self, user: User) -> None:
+    def present_success(self) -> UserViewModel:
+        pass
+
+    @abstractmethod
+    def present_error(self, message: str) -> UserViewModel:
         pass
