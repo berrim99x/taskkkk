@@ -21,3 +21,5 @@ class SavingUseCase:
     def _validate_user(self, user: User) -> None:
         if not user.first_name or not user.last_name:
             raise ValueError("User must have first and last name")
+        if user.first_name == user.last_name:
+            raise ValueError("First name and last name must be different")

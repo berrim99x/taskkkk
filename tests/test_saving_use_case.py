@@ -15,10 +15,10 @@ from src.presenters.user_presenter_interface import UserPresenterInterface
     "user",
     [
         User("Islam", "Hala"),
-        User("Julian", "Julian"),
+        User("Julian", "Fox"),
         User("Abdelhakim", "Berrim"),
         User("Samir", "Barer"),
-        User("Samir", "Samir"),
+        User("Samir", "Fahad"),
         User("Ahmed", "Samir"),
     ]
 )
@@ -43,7 +43,7 @@ def test_execute_saves_user_in_repository(user):
     "user",
     [
         User("Islam", "Hala"),
-        User("Julian", "Julian"),
+        User("Julian", "Fox"),
         User("Abdelhakim", "Berrim"),
         User("Samir", "Barer"),
         User("Samir", "Fahad"),
