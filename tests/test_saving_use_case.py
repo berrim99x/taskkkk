@@ -46,7 +46,7 @@ def test_execute_saves_user_in_repository(user):
         User("Julian", "Julian"),
         User("Abdelhakim", "Berrim"),
         User("Samir", "Barer"),
-        User("Samir", "Samir"),
+        User("Samir", "Fahad"),
         User("Ahmed", "Samir"),
     ]
 )
@@ -70,6 +70,21 @@ def test_execute_calls_presenter(user):
 def test_execute_raises_error_when_user_is_invalid():
     # Arrange
     invalid_user = User("", "")
+    repo = Mock(spec=UserRepositoryInterface)
+    presenter = Mock(spec=UserPresenterInterface)
+
+    use_case = SavingUseCase(
+        user_repository=repo,
+        presenter=presenter
+    )
+
+    # Act / Assert
+    with pytest.raises(ValueError):
+        use_case.execute(invalid_user)
+
+def test_execute_raises_error_when_first_name_equals_last_name():
+    # Arrange
+    invalid_user = User("Samir", "Samir")
     repo = Mock(spec=UserRepositoryInterface)
     presenter = Mock(spec=UserPresenterInterface)
 
