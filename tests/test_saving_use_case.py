@@ -66,3 +66,18 @@ def test_execute_calls_presenter(user):
 
     # Assert
     spy_user_presenter.present.assert_called_once_with(user)
+
+def test_execute_raises_error_when_user_is_invalid():
+    # Arrange
+    invalid_user = User("", "")
+    repo = Mock(spec=UserRepositoryInterface)
+    presenter = Mock(spec=UserPresenterInterface)
+
+    use_case = SavingUseCase(
+        user_repository=repo,
+        presenter=presenter
+    )
+
+    # Act / Assert
+    with pytest.raises(ValueError):
+        use_case.execute(invalid_user)
